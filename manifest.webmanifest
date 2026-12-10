@@ -2,7 +2,7 @@
   "name": "Bahay TV",
   "short_name": "Bahay TV",
   "description": "Live Philippine free TV and radio",
-  "start_url": "./",
+  "start_url": "index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
