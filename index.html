@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+<meta charset="utf-8">
+<title>Bahay TV</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bahay TV">
+<meta name="theme-color" content="#0D1530">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<style>
+/* VOICE: a quiet living-room TV, big and friendly for kids and lolo/lola
+   IDEA: the family TV set: one live picture, a channel plate, up/down to zap
+   PICTURE: the live channel itself fills most of the screen
+   COLOUR and TYPE: deep indigo night (#0D1530), mango sun (#FFC531) for "you are here", Lexend
+   LAYOUT: picture + info strip on the left, channel list on the right; stacked in portrait */
+@font-face{font-family:Lexend;src:url(fonts/Lexend-500.ttf);font-weight:400 500;font-display:swap}
+@font-face{font-family:Lexend;src:url(fonts/Lexend-700.ttf);font-weight:600 800;font-display:swap}
+:root{--gabi:#0D1530;--gabi2:#16214A;--gabi3:#22306A;--line:#33427F;--ink:#fff;--ink2:#C3CBE6;--araw:#FFC531;--arawink:#1B1400;--live:#FF4B55;color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--gabi);color:var(--ink);font:500 18px/1.35 Lexend,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible{outline:4px solid var(--araw);outline-offset:3px}
+.app{height:100%;display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-rows:auto minmax(0,1fr);
+  padding:max(env(safe-area-inset-top),14px) max(env(safe-area-inset-right),18px) max(env(safe-area-inset-bottom),14px) max(env(safe-area-inset-left),18px);gap:14px 18px;
+  background:radial-gradient(ellipse 70% 60% at 25% 0%,#1d2b62 0,transparent 70%),var(--gabi)}
+header{grid-column:1/-1;display:flex;align-items:center;gap:16px;min-height:48px}
+.brand{font-weight:700;font-size:24px;display:flex;align-items:center;gap:10px}
+.brand i{width:30px;height:30px;border-radius:9px;background:var(--araw);display:grid;place-items:center}
+.brand i::after{content:"";width:14px;height:10px;border:2.5px solid var(--arawink);border-radius:3px}
+.tabs{margin-left:auto;display:flex;background:var(--gabi2);border-radius:999px;padding:4px}
+.tabs button{height:44px;padding:0 22px;border-radius:999px;font-weight:600;font-size:18px;color:var(--ink2)}
+.tabs button[aria-pressed=true]{background:var(--araw);color:var(--arawink)}
+.clock{font-weight:600;font-size:22px;color:var(--ink2);min-width:84px;text-align:right}
+.stage{display:flex;flex-direction:column;gap:12px;min-height:0}
+.screen{position:relative;flex:1 1 auto;min-height:0;border-radius:16px;overflow:hidden;background:#000;display:grid;place-items:center}
+.screen>*{grid-area:1/1}
+.screen iframe,.screen video{width:100%;height:100%;border:0;display:block;background:#000}
+.card{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;background:linear-gradient(180deg,#1C2752,#10162E)}
+.card .big{width:min(40%,220px);aspect-ratio:16/10;border-radius:16px;display:grid;place-items:center;font-weight:800;font-size:clamp(28px,5vw,56px);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.card h2{margin:0;font-size:clamp(22px,3vw,32px);font-weight:700}
+.card p{margin:0;color:var(--ink2);max-width:30em}
+.card .row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.btn{height:52px;padding:0 24px;border-radius:26px;background:var(--gabi3);font-weight:600;font-size:18px;display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.btn.pri{background:var(--araw);color:var(--arawink)}
+.eq{display:flex;gap:6px;align-items:flex-end;height:40px}
+.eq b{width:8px;background:var(--araw);border-radius:4px;animation:eq 1s ease-in-out infinite alternate}
+.eq b:nth-child(2){animation-delay:-.3s}.eq b:nth-child(3){animation-delay:-.6s}.eq b:nth-child(4){animation-delay:-.15s}
+.paused .eq b{animation-play-state:paused}
+@keyframes eq{from{height:8px}to{height:40px}}
+.spin{width:44px;height:44px;border-radius:50%;border:5px solid var(--line);border-top-color:var(--araw);animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(1turn)}}
+.bar{flex:none;display:flex;align-items:center;gap:14px;background:var(--gabi2);border-radius:14px;padding:10px 12px;touch-action:none}
+.plate{flex:none;width:76px;height:52px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:24px}
+.info{flex:1;display:flex;flex-direction:column;gap:2px;overflow:hidden}
+.info .nm{font-weight:700;font-size:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:10px}
+.info .sb{color:var(--ink2);font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{flex:none;display:inline-flex;align-items:center;gap:6px;background:var(--live);font-size:14px;font-weight:600;padding:2px 10px 2px 8px;border-radius:999px}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff}
+.zap{flex:none;width:60px;height:60px;border-radius:50%;background:var(--gabi3);display:grid;place-items:center}
+.zap svg,.ico{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.zap.sound{background:var(--araw);color:var(--arawink)}
+.zap[hidden]{display:none}
+aside{display:flex;flex-direction:column;min-height:0;background:var(--gabi2);border-radius:16px;overflow:hidden}
+aside h3{margin:0;padding:14px 18px 8px;font-size:18px;color:var(--ink2);font-weight:600}
+.list{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px 10px 12px;display:flex;flex-direction:column;gap:8px;overscroll-behavior:contain}
+.ch{display:flex;align-items:center;gap:14px;width:100%;padding:8px 10px;border-radius:12px;text-align:left;position:relative}
+.ch .plate{width:64px;height:44px;font-size:20px}
+.ch .t{font-weight:600;font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch .s{font-size:14px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch:active{background:var(--gabi3)}
+.ch[aria-current=true]{background:var(--ink);color:var(--gabi)}
+.ch[aria-current=true] .s{color:#3B4E9C}
+.ch[aria-current=true]::before{content:"";position:absolute;left:-6px;top:10px;bottom:10px;width:5px;border-radius:3px;background:var(--araw)}
+.hint{font-size:14px;color:var(--ink2);text-align:center;padding:8px 12px 12px}
+.big-mode{grid-template-columns:minmax(0,1fr)}
+.big-mode aside{display:none}
+@media (max-width:820px),(orientation:portrait){
+  .app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr)}
+  .stage .screen{flex:none;aspect-ratio:16/9}
+  .big-mode{grid-template-rows:auto minmax(0,1fr)}
+  .big-mode .stage .screen{flex:1 1 auto;aspect-ratio:auto}
+}
+@media (max-width:560px){.tabs button{padding:0 14px}.clock{display:none}.zap{width:52px;height:52px}.plate{width:60px}}
+@media (prefers-reduced-motion:reduce){.eq b,.spin{animation:none}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header>
+    <div class="brand"><i></i>Bahay TV</div>
+    <nav class="tabs" aria-label="Pumili">
+      <button id="tabTv" aria-pressed="true">TV</button>
+      <button id="tabRadio" aria-pressed="false">Radyo</button>
+    </nav>
+    <div class="clock" id="clock"></div>
+  </header>
+  <section class="stage">
+    <div class="screen" id="screen"></div>
+    <div class="bar" id="bar">
+      <div class="plate" id="bPlate"></div>
+      <div class="info"><div class="nm"><span id="bName"></span><span class="pill">Live</span></div><div class="sb" id="bSub"></div></div>
+      <button class="zap sound" id="soundBtn" hidden aria-label="Lagyan ng tunog"><svg viewBox="0 0 32 32"><path d="M5 12h5l7-6v20l-7-6H5z"/><path d="M21 11c2 2.5 2 7.5 0 10M25 7c4 5 4 13 0 18"/></svg></button>
+      <button class="zap" id="downBtn" aria-label="Nakaraang channel"><svg viewBox="0 0 32 32"><path d="M8 12l8 8 8-8"/></svg></button>
+      <button class="zap" id="upBtn" aria-label="Susunod na channel"><svg viewBox="0 0 32 32"><path d="M8 20l8-8 8 8"/></svg></button>
+      <button class="zap" id="bigBtn" aria-label="Malaki"><svg viewBox="0 0 32 32"><path d="M5 12V5h7M27 12V5h-7M5 20v7h7M27 20v7h-7"/></svg></button>
+    </div>
+  </section>
+  <aside>
+    <h3 id="listTitle">Mga Channel</h3>
+    <div class="list" id="list"></div>
+    <div class="hint">Mag-swipe pataas o pababa sa ilalim ng palabas para lumipat</div>
+  </aside>
+</div>
+<script src="channels.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const screen = $("screen"), list = $("list");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store = { get(k, d) { try { const v = localStorage.getItem("bahay:" + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+                set(k, v) { try { localStorage.setItem("bahay:" + k, JSON.stringify(v)); } catch (e) {} } };
+const NATIVE_HLS = !!document.createElement("video").canPlayType("application/vnd.apple.mpegurl");
+let mode = store.get("mode", "tv");               // "tv" | "radio"
+let idx = { tv: store.get("tv", 0), radio: store.get("radio", 0) };
+let gotGesture = false, token = 0, ytPlayer = null, hls = null, watchdog = null, media = null;
+const items = () => mode === "tv" ? window.TV : window.RADIO;
+const cur = () => items()[idx[mode]] || items()[0];
+
+/* ---------- YouTube IFrame API (loaded once, only when needed) ---------- */
+let ytReady = null;
+function loadYT() {
+  if (ytReady) return ytReady;
+  ytReady = new Promise(res => {
+    window.onYouTubeIframeAPIReady = () => res(window.YT);
+    const s = document.createElement("script"); s.src = "https://www.youtube.com/iframe_api"; s.onerror = () => res(null);
+    document.head.appendChild(s); setTimeout(() => res(window.YT && window.YT.Player ? window.YT : null), 8000);
+  });
+  return ytReady;
+}
+
+function stop() {
+  token++; clearTimeout(watchdog);
+  if (ytPlayer) { try { ytPlayer.destroy(); } catch (e) {} ytPlayer = null; }
+  if (hls) { try { hls.destroy(); } catch (e) {} hls = null; }
+  if (media) { try { media.pause(); media.removeAttribute("src"); media.load(); } catch (e) {} media = null; }
+  screen.innerHTML = ""; $("soundBtn").hidden = true;
+}
+
+function card(html) { screen.innerHTML = '<div class="card">' + html + "</div>"; }
+function loading(c) { card('<div class="big" style="background:' + esc(c.color) + '">' + esc(c.n) + '</div><h2>' + esc(c.name) + '</h2><div class="spin" aria-label="Naglo-load"></div>'); }
+function offAir(c, why) {
+  const yt = c.handle ? '<a class="btn" href="https://www.youtube.com/@' + esc(c.handle) + '/live" target="_blank" rel="noopener">Buksan sa YouTube</a>' : "";
+  card('<div class="big" style="background:' + esc(c.color) + '">' + esc(c.n) + '</div><h2>' + esc(c.name) + ': ' + esc(why) + '</h2>' +
+       '<p>Baka wala pang palabas ngayon o mahina ang internet. Subukan ulit, o lumipat ng channel.</p>' +
+       '<div class="row"><button class="btn pri" data-act="retry">Subukan ulit</button><button class="btn" data-act="next">Susunod na channel</button>' + yt + '</div>');
+}
+screen.addEventListener("click", e => {
+  const a = e.target.closest("[data-act]"); if (!a) return;
+  gotGesture = true;
+  if (a.dataset.act === "retry") play(); else zap(1);
+  if (a.dataset.act === "tap") unmute();
+});
+
+/* ---------- players ---------- */
+async function playYT(c, id, t) {
+  loading(c);
+  const YT = await loadYT();
+  if (t !== token) return;
+  if (!YT) return offAir(c, "hindi ma-load ang YouTube");
+  const f = document.createElement("iframe");
+  f.id = "yt"; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.setAttribute("allowfullscreen", "");
+  f.referrerPolicy = "strict-origin-when-cross-origin";
+  f.src = "https://www.youtube.com/embed/live_stream?channel=" + encodeURIComponent(id) + "&autoplay=1&playsinline=1&rel=0&enablejsapi=1&origin=" + encodeURIComponent(location.origin);
+  screen.innerHTML = ""; screen.appendChild(f);
+  let started = false;
+  ytPlayer = new YT.Player(f, { events: {
+    onReady: ev => { try { if (gotGesture) ev.target.unMute(); ev.target.playVideo(); } catch (e) {} },
+    onStateChange: ev => { if (ev.data === 1) { started = true; clearTimeout(watchdog); checkMuted(); } },
+    onError: () => { if (t === token) fallbackOrOff(c, "walang live ngayon"); }
+  } });
+  watchdog = setTimeout(() => { if (t === token && !started) { try { ytPlayer.mute(); ytPlayer.playVideo(); $("soundBtn").hidden = false; } catch (e) {} } }, 6000);
+}
+function checkMuted() { try { $("soundBtn").hidden = !(ytPlayer && ytPlayer.isMuted && ytPlayer.isMuted()); } catch (e) {} }
+
+function playMedia(c, t, isAudio) {
+  loading(c);
+  const el = document.createElement(isAudio ? "audio" : "video");
+  el.playsInline = true; el.setAttribute("playsinline", ""); el.setAttribute("webkit-playsinline", "");
+  el.preload = "auto"; el.autoplay = true;
+  if (isAudio) {
+    screen.innerHTML = '<div class="card" id="rc"><div class="big" style="background:' + esc(c.color) + ';aspect-ratio:1;width:min(34%,170px)">' + esc(c.n) + '</div><h2>' + esc(c.name) + '</h2><p>' + esc(c.sub) + '</p><div class="eq"><b></b><b></b><b></b><b></b></div></div>';
+    screen.appendChild(el); el.style.display = "none";
+  }
+  media = el;
+  const fail = () => { if (t === token) fallbackOrOff(c, "walang signal"); };
+  el.addEventListener("error", fail);
+  el.addEventListener("playing", () => { if (t !== token) return; clearTimeout(watchdog); if (!isAudio && !el.parentNode) { screen.innerHTML = ""; screen.appendChild(el); } const rc = $("rc"); if (rc) rc.classList.remove("paused"); $("soundBtn").hidden = !el.muted; });
+  el.addEventListener("pause", () => { const rc = $("rc"); if (rc) rc.classList.add("paused"); });
+  if (!isAudio) { el.muted = !gotGesture; el.controls = false; el.addEventListener("click", () => { el.paused ? el.play() : null; }); screen.appendChild(el); el.style.position = "absolute"; el.style.inset = "0"; el.style.opacity = "0"; el.addEventListener("playing", () => { el.style.opacity = "1"; }); }
+  const url = c.url;
+  if (/\.m3u8/.test(url) && !NATIVE_HLS && window.Hls) { hls = new Hls({ lowLatencyMode: false }); hls.on(Hls.Events.ERROR, (_, d) => { if (d.fatal) fail(); }); hls.loadSource(url); hls.attachMedia(el); }
+  else el.src = url;
+  const go = () => el.play().catch(() => { if (t !== token) return; if (!el.muted && !isAudio) { el.muted = true; el.play().catch(() => {}); $("soundBtn").hidden = false; } else askTap(c); });
+  go();
+  watchdog = setTimeout(() => { if (t === token && (el.paused || el.readyState < 2)) fail(); }, 20000);
+}
+function askTap(c) { $("soundBtn").hidden = false; const rc = $("rc"); if (rc) rc.classList.add("paused"); }
+
+function fallbackOrOff(c, why) {
+  if (c.alt && !c._triedAlt) { c._triedAlt = true; stop(); return playYT(c, c.alt, token); }
+  stop(); offAir(c, why);
+}
+
+function play() {
+  stop(); const c = cur(), t = token; c._triedAlt = false;
+  renderBar(c); renderList();
+  if (c.type === "yt") playYT(c, c.id, t);
+  else playMedia(c, t, c.type === "audio");
+}
+function unmute() {
+  gotGesture = true;
+  if (ytPlayer) { try { ytPlayer.unMute(); ytPlayer.setVolume(100); ytPlayer.playVideo(); } catch (e) {} setTimeout(checkMuted, 400); }
+  if (media) { media.muted = false; media.play().then(() => { $("soundBtn").hidden = true; const rc = $("rc"); if (rc) rc.classList.remove("paused"); }).catch(() => {}); }
+}
+
+/* ---------- UI ---------- */
+function renderBar(c) {
+  $("bPlate").textContent = c.n; $("bPlate").style.background = c.color;
+  $("bName").textContent = c.name; $("bSub").textContent = c.sub;
+}
+function renderList() {
+  $("listTitle").textContent = mode === "tv" ? "Mga Channel" : "Mga Istasyon ng Radyo";
+  list.innerHTML = items().map((c, i) => '<button class="ch" data-i="' + i + '" aria-current="' + (i === idx[mode]) + '"><span class="plate" style="background:' + esc(c.color) + '">' + esc(c.n) + '</span><span style="overflow:hidden"><div class="t">' + esc(c.name) + '</div><div class="s">' + esc(c.sub) + '</div></span></button>').join("");
+  const on = list.querySelector('[aria-current="true"]'); if (on) on.scrollIntoView({ block: "nearest" });
+  $("tabTv").setAttribute("aria-pressed", mode === "tv"); $("tabRadio").setAttribute("aria-pressed", mode === "radio");
+}
+list.addEventListener("click", e => { const b = e.target.closest(".ch"); if (!b) return; gotGesture = true; idx[mode] = +b.dataset.i; store.set(mode, idx[mode]); play(); });
+function zap(d) { const n = items().length; idx[mode] = (idx[mode] + d + n) % n; store.set(mode, idx[mode]); play(); }
+function setMode(m) { if (m === mode) return; mode = m; store.set("mode", m); play(); }
+$("upBtn").onclick = () => { gotGesture = true; zap(1); };
+$("downBtn").onclick = () => { gotGesture = true; zap(-1); };
+$("soundBtn").onclick = unmute;
+$("tabTv").onclick = () => { gotGesture = true; setMode("tv"); };
+$("tabRadio").onclick = () => { gotGesture = true; setMode("radio"); };
+$("bigBtn").onclick = () => { const a = $("app"); a.classList.toggle("big-mode"); store.set("big", a.classList.contains("big-mode")); };
+if (store.get("big", false)) $("app").classList.add("big-mode");
+document.addEventListener("keydown", e => { if (e.key === "ArrowUp") zap(1); else if (e.key === "ArrowDown") zap(-1); });
+
+/* swipe up/down on the info strip (and on the radio card) to change channel, like a TV */
+let sy = null, sx = null;
+function tStart(e) { const p = e.touches ? e.touches[0] : e; sy = p.clientY; sx = p.clientX; }
+function tEnd(e) {
+  if (sy == null) return; const p = e.changedTouches ? e.changedTouches[0] : e;
+  const dy = p.clientY - sy, dx = p.clientX - sx; sy = null;
+  if (Math.abs(dy) > 40 && Math.abs(dy) > Math.abs(dx)) { gotGesture = true; zap(dy < 0 ? 1 : -1); }
+  else if (Math.abs(dx) > 60) { gotGesture = true; setMode(mode === "tv" ? "radio" : "tv"); }
+}
+for (const el of [$("bar"), screen]) { el.addEventListener("touchstart", tStart, { passive: true }); el.addEventListener("touchend", tEnd); }
+
+/* first touch anywhere unlocks sound for later channel changes */
+document.addEventListener("touchend", () => { if (!gotGesture) { gotGesture = true; unmute(); } }, { once: true, capture: true });
+
+/* clock */
+const tick = () => { $("clock").textContent = new Date().toLocaleTimeString("en-PH", { hour: "numeric", minute: "2-digit" }); };
+tick(); setInterval(tick, 15000);
+
+/* keep the screen on while watching, where the iPad allows it */
+let lock = null;
+async function keepOn() { try { if ("wakeLock" in navigator && document.visibilityState === "visible") lock = await navigator.wakeLock.request("screen"); } catch (e) {} }
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { keepOn(); if (media && media.paused) media.play().catch(() => {}); } });
+keepOn();
+
+if (!NATIVE_HLS) { const s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/hls.js@1.5.20/dist/hls.min.js"; s.onload = play; s.onerror = play; document.head.appendChild(s); }
+else play();
+
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+}
+</script>
+</body>
+</html>
