@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fil">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <title>Bahay TV</title>
@@ -55,7 +55,7 @@ header{grid-column:1/-1;display:flex;align-items:center;gap:16px;min-height:48px
 .spin{width:44px;height:44px;border-radius:50%;border:5px solid var(--line);border-top-color:var(--araw);animation:sp 1s linear infinite}
 @keyframes sp{to{transform:rotate(1turn)}}
 .bar{flex:none;display:flex;align-items:center;gap:14px;background:var(--gabi2);border-radius:14px;padding:10px 12px;touch-action:none}
-.plate{flex:none;width:76px;height:52px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:24px}
+.plate{position:relative;overflow:hidden;flex:none;width:76px;height:52px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:24px}
 .info{flex:1;display:flex;flex-direction:column;gap:2px;overflow:hidden}
 .info .nm{font-weight:700;font-size:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:10px}
 .info .sb{color:var(--ink2);font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -86,6 +86,9 @@ aside h3{margin:0;padding:14px 18px 8px;font-size:18px;color:var(--ink2);font-we
   .big-mode .stage .screen{flex:1 1 auto;aspect-ratio:auto}
 }
 @media (max-width:560px){.tabs button{padding:0 14px}.clock{display:none}.zap{width:52px;height:52px}.plate{width:60px}}
+/* logo covers the plate; channel number sits as a small tag */
+.plate img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:3px}
+.plate img+b{position:absolute;right:3px;bottom:2px;font-size:12px;line-height:1;background:rgba(13,21,48,.85);color:#fff;padding:2px 4px;border-radius:5px}
 @media (prefers-reduced-motion:reduce){.eq b,.spin{animation:none}}
 </style>
 </head>
@@ -93,9 +96,9 @@ aside h3{margin:0;padding:14px 18px 8px;font-size:18px;color:var(--ink2);font-we
 <div class="app" id="app">
   <header>
     <div class="brand"><i></i>Bahay TV</div>
-    <nav class="tabs" aria-label="Pumili">
+    <nav class="tabs" aria-label="Choose">
       <button id="tabTv" aria-pressed="true">TV</button>
-      <button id="tabRadio" aria-pressed="false">Radyo</button>
+      <button id="tabRadio" aria-pressed="false">Radio</button>
     </nav>
     <div class="clock" id="clock"></div>
   </header>
@@ -104,16 +107,16 @@ aside h3{margin:0;padding:14px 18px 8px;font-size:18px;color:var(--ink2);font-we
     <div class="bar" id="bar">
       <div class="plate" id="bPlate"></div>
       <div class="info"><div class="nm"><span id="bName"></span><span class="pill">Live</span></div><div class="sb" id="bSub"></div></div>
-      <button class="zap sound" id="soundBtn" hidden aria-label="Lagyan ng tunog"><svg viewBox="0 0 32 32"><path d="M5 12h5l7-6v20l-7-6H5z"/><path d="M21 11c2 2.5 2 7.5 0 10M25 7c4 5 4 13 0 18"/></svg></button>
-      <button class="zap" id="downBtn" aria-label="Nakaraang channel"><svg viewBox="0 0 32 32"><path d="M8 12l8 8 8-8"/></svg></button>
-      <button class="zap" id="upBtn" aria-label="Susunod na channel"><svg viewBox="0 0 32 32"><path d="M8 20l8-8 8 8"/></svg></button>
-      <button class="zap" id="bigBtn" aria-label="Malaki"><svg viewBox="0 0 32 32"><path d="M5 12V5h7M27 12V5h-7M5 20v7h7M27 20v7h-7"/></svg></button>
+      <button class="zap sound" id="soundBtn" hidden aria-label="Turn on sound"><svg viewBox="0 0 32 32"><path d="M5 12h5l7-6v20l-7-6H5z"/><path d="M21 11c2 2.5 2 7.5 0 10M25 7c4 5 4 13 0 18"/></svg></button>
+      <button class="zap" id="downBtn" aria-label="Previous channel"><svg viewBox="0 0 32 32"><path d="M8 12l8 8 8-8"/></svg></button>
+      <button class="zap" id="upBtn" aria-label="Next channel"><svg viewBox="0 0 32 32"><path d="M8 20l8-8 8 8"/></svg></button>
+      <button class="zap" id="bigBtn" aria-label="Bigger picture"><svg viewBox="0 0 32 32"><path d="M5 12V5h7M27 12V5h-7M5 20v7h7M27 20v7h-7"/></svg></button>
     </div>
   </section>
   <aside>
-    <h3 id="listTitle">Mga Channel</h3>
+    <h3 id="listTitle">Channels</h3>
     <div class="list" id="list"></div>
-    <div class="hint">Mag-swipe pataas o pababa sa ilalim ng palabas para lumipat</div>
+    <div class="hint">Swipe up or down on the bar under the picture to change channel</div>
   </aside>
 </div>
 <script src="channels.js"></script>
@@ -152,12 +155,12 @@ function stop() {
 }
 
 function card(html) { screen.innerHTML = '<div class="card">' + html + "</div>"; }
-function loading(c) { card('<div class="big" style="background:' + esc(c.color) + '">' + esc(c.n) + '</div><h2>' + esc(c.name) + '</h2><div class="spin" aria-label="Naglo-load"></div>'); }
+function loading(c) { card('<div class="big" style="background:' + esc(c.color) + '">' + esc(c.n) + '</div><h2>' + esc(c.name) + '</h2><div class="spin" aria-label="Loading"></div>'); }
 function offAir(c, why) {
-  const yt = c.handle ? '<a class="btn" href="https://www.youtube.com/@' + esc(c.handle) + '/live" target="_blank" rel="noopener">Buksan sa YouTube</a>' : "";
+  const yt = c.type === "yt" ? '<a class="btn" href="https://www.youtube.com/channel/' + esc(c.id) + '/live" target="_blank" rel="noopener">Open in YouTube</a>' : "";
   card('<div class="big" style="background:' + esc(c.color) + '">' + esc(c.n) + '</div><h2>' + esc(c.name) + ': ' + esc(why) + '</h2>' +
-       '<p>Baka wala pang palabas ngayon o mahina ang internet. Subukan ulit, o lumipat ng channel.</p>' +
-       '<div class="row"><button class="btn pri" data-act="retry">Subukan ulit</button><button class="btn" data-act="next">Susunod na channel</button>' + yt + '</div>');
+       '<p>It may be off the air right now, or the internet is slow. Try again, or change channel.</p>' +
+       '<div class="row"><button class="btn pri" data-act="retry">Try again</button><button class="btn" data-act="next">Next channel</button>' + yt + '</div>');
 }
 screen.addEventListener("click", e => {
   const a = e.target.closest("[data-act]"); if (!a) return;
@@ -171,7 +174,7 @@ async function playYT(c, id, t) {
   loading(c);
   const YT = await loadYT();
   if (t !== token) return;
-  if (!YT) return offAir(c, "hindi ma-load ang YouTube");
+  if (!YT) return offAir(c, "YouTube could not load");
   const f = document.createElement("iframe");
   f.id = "yt"; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.setAttribute("allowfullscreen", "");
   f.referrerPolicy = "strict-origin-when-cross-origin";
@@ -181,7 +184,7 @@ async function playYT(c, id, t) {
   ytPlayer = new YT.Player(f, { events: {
     onReady: ev => { try { if (gotGesture) ev.target.unMute(); ev.target.playVideo(); } catch (e) {} },
     onStateChange: ev => { if (ev.data === 1) { started = true; clearTimeout(watchdog); checkMuted(); } },
-    onError: () => { if (t === token) fallbackOrOff(c, "walang live ngayon"); }
+    onError: () => { if (t === token) fallbackOrOff(c, "not live right now"); }
   } });
   watchdog = setTimeout(() => { if (t === token && !started) { try { ytPlayer.mute(); ytPlayer.playVideo(); $("soundBtn").hidden = false; } catch (e) {} } }, 6000);
 }
@@ -197,7 +200,7 @@ function playMedia(c, t, isAudio) {
     screen.appendChild(el); el.style.display = "none";
   }
   media = el;
-  const fail = () => { if (t === token) fallbackOrOff(c, "walang signal"); };
+  const fail = () => { if (t === token) fallbackOrOff(c, "no signal"); };
   el.addEventListener("error", fail);
   el.addEventListener("playing", () => { if (t !== token) return; clearTimeout(watchdog); if (!isAudio && !el.parentNode) { screen.innerHTML = ""; screen.appendChild(el); } const rc = $("rc"); if (rc) rc.classList.remove("paused"); $("soundBtn").hidden = !el.muted; });
   el.addEventListener("pause", () => { const rc = $("rc"); if (rc) rc.classList.add("paused"); });
@@ -229,12 +232,13 @@ function unmute() {
 }
 
 /* ---------- UI ---------- */
+function plateHTML(c) { return '<span class="plate" style="background:' + esc(c.color) + '">' + (c.logo ? '<img src="' + esc(c.logo) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + '<b>' + esc(c.n) + '</b></span>'; }
 function renderBar(c) {
-  $("bPlate").textContent = c.n; $("bPlate").style.background = c.color;
+  $("bPlate").outerHTML = plateHTML(c).replace('class="plate"', 'class="plate" id="bPlate"');
   $("bName").textContent = c.name; $("bSub").textContent = c.sub;
 }
 function renderList() {
-  $("listTitle").textContent = mode === "tv" ? "Mga Channel" : "Mga Istasyon ng Radyo";
+  $("listTitle").textContent = mode === "tv" ? "Channels" : "Radio stations";
   list.innerHTML = items().map((c, i) => '<button class="ch" data-i="' + i + '" aria-current="' + (i === idx[mode]) + '"><span class="plate" style="background:' + esc(c.color) + '">' + esc(c.n) + '</span><span style="overflow:hidden"><div class="t">' + esc(c.name) + '</div><div class="s">' + esc(c.sub) + '</div></span></button>').join("");
   const on = list.querySelector('[aria-current="true"]'); if (on) on.scrollIntoView({ block: "nearest" });
   $("tabTv").setAttribute("aria-pressed", mode === "tv"); $("tabRadio").setAttribute("aria-pressed", mode === "radio");

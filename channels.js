@@ -1,25 +1,37 @@
-// Bahay TV channel list. Only the broadcasters' own free internet streams.
-// type "yt"  = the broadcaster's official YouTube live (channel id) + handle for the fallback link
-// type "hls" = the broadcaster's own HLS stream; alt = YouTube channel to try if it fails
-// Radio: type "audio" = the station's own stream (HTTPS only, iPad blocks http on an https page)
+// Bahay TV channel list, matching the TV stick's Live TV list (Dec 2026).
+// type yt = broadcaster's official YouTube live (channel id); hls = broadcaster's own HLS; audio = station's own stream.
+// iPad Safari only plays HTTPS on this page, so http-only streams from the stick list are left out.
 window.TV = [
-  { n: "2",  name: "Kapamilya",  sub: "Kapamilya Online Live", color: "#E23A3F", type: "yt", id: "UCstEtN0pgOmCf02EdXsGChw", handle: "ABSCBNEntertainment" },
-  { n: "4",  name: "PTV",        sub: "People's Television",   color: "#2C6BE0", type: "yt", id: "UCJCUbMaY593_4SN1QPG7NFQ", handle: "ptvph" },
-  { n: "7",  name: "GMA",        sub: "Kapuso Stream (may oras lang)", color: "#EE8424", type: "yt", id: "UCKL5hAuzgFQsyrsQKgU0Qng", handle: "gmanetwork" },
-  { n: "25", name: "NET25",      sub: "Eagle Broadcasting",    color: "#179E72", type: "yt", id: "UC5IF8NlxMW1GkEUUqWJJBIw", handle: "NET25TV" },
-  { n: "31", name: "Bilyonaryo", sub: "Bilyonaryo News Channel", color: "#3B4E9C", type: "hls", url: "https://amg19223-amg19223c11-amgplt0352.playout.now3.amagi.tv/playlist/amg19223-amg19223c11-amgplt0352/playlist.m3u8", handle: "bncphl" },
-  { n: "36", name: "CLTV 36",    sub: "Central Luzon TV",      color: "#0F9CB2", type: "hls", url: "https://live.cltv36.tv:5443/LiveApp/streams/cltvlive.m3u8" },
-  { n: "45", name: "Hope PH",    sub: "Hope Channel Philippines", color: "#7D55E8", type: "hls", url: "https://jstre.am/live/jsl:nX5eC7gQvZb.m3u8", alt: "UCc2TBTBs9-HYCWLtnpW45cg", handle: "HopeChannelPhilippines" },
-  { n: "49", name: "INC TV",     sub: "INCTV",                 color: "#D9437F", type: "hls", url: "https://stream-243529.castr.net/6842a712b68c56f675d988f1/live_f5ac22b0566511f0805217b960326aaa/rewind-1800.m3u8" },
-  { n: "55", name: "UNTV",       sub: "UNTV News and Rescue",  color: "#E23A3F", type: "yt", id: "UC3XaG-7UVi2vD8ZZEMNnnpw", handle: "untvnewsandrescue" },
-  { n: "AB", name: "Abante TV",  sub: "Abante",                color: "#2C6BE0", type: "hls", url: "https://amg19223-amg19223c12-amgplt0352.playout.now3.amagi.tv/playlist/amg19223-amg19223c12-amgplt0352/playlist.m3u8" }
+  {"n": "2", "name": "ALLTV", "sub": "Free TV", "color": "#E23A3F", "type": "yt", "id": "UCDgW7mEUuVJuU-yRyZslrbw", "logo": "https://yt3.googleusercontent.com/KhnbbGtCE3AXUUdON2H8Z_BM40rcm0XK3-3YpdZ_45AcAe5N8Bhl7c1D_oOgFqlGHlb3ArVI=s176-c-k-c0x00ffffff-no-rj"},
+  {"n": "2.3", "name": "Bilyonaryo News", "sub": "Free TV", "color": "#2C6BE0", "type": "yt", "id": "UCiXhD6IScRs5r-tDvVvKjSA", "logo": "https://yt3.googleusercontent.com/E7F7uZwEdKn_hdJSoOSsoPAQVvuILUQ0-37kS8MOVlH53wWYqg-FtQC2JwRRMawSvgPNcIzggA=s176-c-k-c0x00ffffff-no-rj"},
+  {"n": "4", "name": "PTV 4", "sub": "Free TV", "color": "#EE8424", "type": "yt", "id": "UCJCUbMaY593_4SN1QPG7NFQ", "logo": "https://yt3.googleusercontent.com/q9F_Idvzk0eUSdH1J_GUcaRjaYZjSm8ugVcppwbGY_qwsCpN7rLJwzrhuGJ89hWlKd-JrUMF=s176-c-k-c0x00ffffff-no-rj"},
+  {"n": "4.2", "name": "Radyo Pilipinas", "sub": "Free TV", "color": "#179E72", "type": "yt", "id": "UCM7Hx3Mr7gpYi2iaRx11LhA", "logo": "https://yt3.googleusercontent.com/IBByZhb4Ksg6WyNlfj0uMEs3veCO-pW6il2L9U4uQHzPwWg3nom9GoeE8OazArUR3ASxGYeN=s176-c-k-c0x00ffffff-no-rj"},
+  {"n": "5", "name": "TV5", "sub": "Free TV", "color": "#7D55E8", "type": "yt", "id": "UCiFx0kZFjR29u0uJxTSq5MQ", "logo": "https://yt3.googleusercontent.com/dtY4adG9UDImJm9S7rNhSq4VqO1LxZLI-syCduzWobp57Z0UzagZ3D597WYn_1g9u4gf31W5Buw=s176-c-k-c0x00ffffff-no-rj"},
+  {"n": "7", "name": "GMA 7", "sub": "Free TV", "color": "#0F9CB2", "type": "yt", "id": "UCKL5hAuzgFQsyrsQKgU0Qng", "logo": "https://yt3.googleusercontent.com/1jtIBKgJ287-Ms1uIxLohO-1Anr95y1NcpevAv_ejngrQyFSSmfPPiSwlrgleUxlXAKm6oYVav8=s176-c-k-c0x00ffffff-no-rj"},
+  {"n": "7.6", "name": "Super Radyo DZBB", "sub": "Free TV", "color": "#D9437F", "type": "yt", "id": "UCYFgnkDYr-G5L_iy6DZdvSA", "logo": "https://yt3.googleusercontent.com/rEDgVlzqCdaxNtvhGIEs53YgelK8vvDxtRTOxV81VprQKijdnRUR9czDrctHc9MM-7H6ljWB=s176-c-k-c0x00ffffff-no-rj"},
+  {"n": "11", "name": "Kapamilya (A2Z 11)", "sub": "Free TV", "color": "#3B4E9C", "type": "yt", "id": "UCstEtN0pgOmCf02EdXsGChw", "logo": "https://yt3.googleusercontent.com/4bXwJYOOQaZkVY1KpXj-VgGNaZF5jtDM_FqSgFco276AXH0Aff5CE-DWE9-5_oF_8z0xWIHVHg=s176-c-k-c0x00ffffff-no-rj"},
+  {"n": "11.2", "name": "DZMM TeleRadyo", "sub": "Free TV", "color": "#E23A3F", "type": "yt", "id": "UCs_VNu-FQ0WcJnD4QkmIL5w", "logo": "https://yt3.googleusercontent.com/0clXf4vXfsLEf8mgMVVAC6I-ySimdL2QAI7eGerUVITM6C5Y5Y1Es_UzxmqBo71Jk2e0Kjharg=s176-c-k-c0x00ffffff-no-rj"},
+  {"n": "13", "name": "IBC 13", "sub": "Free TV", "color": "#2C6BE0", "type": "yt", "id": "UCQ5jV7tnWIISDf2ylEj560A", "logo": "https://yt3.googleusercontent.com/EiHXod_xjfSP5X8pzZiVlw6L0MEXDYaiD5vSTD3USfJGTml9u6zYEwdnW6j0qhlkPrPXnqGcTw=s176-c-k-c0x00ffffff-no-rj"},
+  {"n": "25", "name": "NET25", "sub": "Free TV", "color": "#EE8424", "type": "yt", "id": "UC5IF8NlxMW1GkEUUqWJJBIw", "logo": "https://yt3.googleusercontent.com/uEqUbYTtwFEBQfWty3zE9sp2R1yVCQ_QQl2hsp64K7tShczeSb5cABW8ACFiHAETVOk0m3tSYA=s176-c-k-c0x00ffffff-no-rj"},
+  {"n": "29", "name": "RPTV", "sub": "Free TV", "color": "#179E72", "type": "yt", "id": "UCZ9VA6Bn40zgU750-ichj1A", "logo": "https://yt3.googleusercontent.com/ytc/AIdro_lgHGmBMVIc3bjK2eY6_V8tigJDrOVwh6Iw8iIDTjg=s176-c-k-c0x00ffffff-no-rj"},
+  {"n": "29.25", "name": "TV Maria", "sub": "Free TV", "color": "#7D55E8", "type": "yt", "id": "UCDXPB23ws_T0rVvrXVCYqyA", "logo": "https://yt3.googleusercontent.com/ytc/AIdro_nTlp6cYkRrneub4wMyzKC3JiFMqF_WEmp812Cr9SXhdw=s176-c-k-c0x00ffffff-no-rj"},
+  {"n": "33", "name": "Light TV", "sub": "Free TV", "color": "#0F9CB2", "type": "yt", "id": "UCASMqLS87943P3Fv2B893tA", "logo": "https://yt3.googleusercontent.com/ytc/AIdro_lP86AETrLhoSbvcPi2jTWqjRYVCp1efQ8oBLFaI0o=s176-c-k-c0x00ffffff-no-rj"},
+  {"n": "36", "name": "CLTV 36", "sub": "Free TV", "color": "#D9437F", "type": "hls", "url": "https://live.cltv36.tv:5443/LiveApp/streams/cltvlive.m3u8", "logo": "https://i.imgur.com/2fGhl7q.png"},
+  {"n": "37", "name": "UNTV 37", "sub": "Free TV", "color": "#3B4E9C", "type": "yt", "id": "UC3XaG-7UVi2vD8ZZEMNnnpw", "logo": "https://yt3.googleusercontent.com/Fvfybbje_xykZaCwPjB2yxDRiy93Szq7mHwM1Yk3hIHtoFMcPYbE68S6DdyzCSj4dXQcnKoZfg=s176-c-k-c0x00ffffff-no-rj"},
+  {"n": "39", "name": "SMNI 39", "sub": "Free TV", "color": "#E23A3F", "type": "hls", "url": "https://stream.kdlc.click/hls/0/stream.m3u8", "logo": "https://i.imgur.com/9QhVnqY.jpg"},
+  {"n": "43", "name": "DZRH TV", "sub": "Free TV", "color": "#2C6BE0", "type": "yt", "id": "UCcTiBX8js_djhSSlmJRI99A", "logo": "https://yt3.googleusercontent.com/5Qtjl__iLXtZ1z9UWZgpQCv_G80lF6CIh2jLoAcHO6igYYVcWHQvLUntjPL9rRqe3yFL4eeBzA=s176-c-k-c0x00ffffff-no-rj"},
+  {"n": "48", "name": "INC TV 48", "sub": "Free TV", "color": "#EE8424", "type": "hls", "url": "https://stream-243529.castr.net/6842a712b68c56f675d988f1/live_f5ac22b0566511f0805217b960326aaa/index.m3u8", "logo": "https://i.imgur.com/iC11uWK.png"}
 ];
 window.RADIO = [
-  { n: "666",   name: "DZRH",        sub: "DZRH 666 AM · Balita",  color: "#E23A3F", type: "audio", url: "https://streamingv2.shoutcast.com/dzrhmanila" },
-  { n: "630",   name: "DZMM",        sub: "Radyo Patrol 630 AM",   color: "#2C6BE0", type: "audio", url: "https://playerservices.streamtheworld.com/api/livestream-redirect/DZMM.mp3" },
-  { n: "90.7",  name: "Love Radio",  sub: "DZMB 90.7 FM",          color: "#D9437F", type: "audio", url: "https://manilabr.radioca.st/" },
-  { n: "91.5",  name: "Win Radio",   sub: "DWKY 91.5 FM",          color: "#EE8424", type: "audio", url: "https://streamingv2.shoutcast.com/915-win-radio-manila" },
-  { n: "96.3",  name: "Easy Rock",   sub: "DWRK 96.3 FM",          color: "#179E72", type: "audio", url: "https://jegala00.radioca.st/" },
-  { n: "97.9",  name: "Home Radio",  sub: "DWQZ 97.9 FM",          color: "#0F9CB2", type: "audio", url: "https://hrmanila.radioca.st/stream" },
-  { n: "107.5", name: "Wish 107.5",  sub: "DWNU 107.5 FM",         color: "#7D55E8", type: "audio", url: "https://play.wishfm.com/radio/wish.m3u8" }
+  {"n": "558", "name": "DZXL 558 RMN", "sub": "Radio with video", "color": "#179E72", "type": "yt", "id": "UC0x58b8W1OdhFcr3RJmJbmg", "logo": "https://yt3.googleusercontent.com/rruA_M1g3u2ufRvk3Q85qu4tMdMaG_boiLHHxAPuFakzdoMjI-Nmq7bVjM8tCa7SAGWUY68eDSo=s176-c-k-c0x00ffffff-no-rj"},
+  {"n": "702", "name": "DZAS 702 FEBC RadyoTV", "sub": "Radio with video", "color": "#7D55E8", "type": "yt", "id": "UCFYknqXTqheggqJ2JCPy28w", "logo": "https://yt3.googleusercontent.com/icc5xKvZChhvTPxyzvWCu84TsluFLyAvPg0Ro3M10Q8dfXsboqEGnC4IXZiqTQOeCJ3b36Xh=s176-c-k-c0x00ffffff-no-rj"},
+  {"n": "810", "name": "Radyo Bandido TV (DZRJ 810)", "sub": "Radio with video", "color": "#0F9CB2", "type": "yt", "id": "UC1f5yN0Hdibzm3JqqUswKvA", "logo": "https://yt3.googleusercontent.com/cAcOf1-TJtIX_owllynlXgE95-faK-Y50g8Gn-RmpBuT3gI9hIWqaLQSAmUXRH9zzyBtoKaM=s176-c-k-c0x00ffffff-no-rj"},
+  {"n": "882", "name": "DWIZ 882", "sub": "Radio with video", "color": "#D9437F", "type": "yt", "id": "UCWe04Bz8YogtOksyK4O5xXw", "logo": "https://yt3.googleusercontent.com/pVaqY9m1Fhf1JkekwOy1q8JEXEm8bC4iLWiq7tJYD80wd-7z3V5G72sNIg8-xzLq2O3Ts7ILCw=s176-c-k-c0x00ffffff-no-rj"},
+  {"n": "1530", "name": "DZME 1530 RadyoTV", "sub": "Radio with video", "color": "#3B4E9C", "type": "yt", "id": "UC_Yti6dEG_UNRza7hiu3_hA", "logo": "https://yt3.googleusercontent.com/ytc/AIdro_k65DZsAHQBUnAuOxSZT7r9fAk4iy8_eNYr_aT6LrBfoCwrcS85Lh9VOPaGRI17GotdtA=s176-c-k-c0x00ffffff-no-rj"},
+  {"n": "89.9", "name": "Magic 89.9", "sub": "FM radio", "color": "#E23A3F", "type": "audio", "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/LIN_MAGIC899AAC_SC", "logo": ""},
+  {"n": "90.7", "name": "Love Radio 90.7", "sub": "FM radio", "color": "#2C6BE0", "type": "audio", "url": "https://azura.loveradio.com.ph/listen/love_radio_manila/radio.mp3", "logo": "https://www.loveradio.com.ph/apple-touch-icon.png"},
+  {"n": "94.7", "name": "Mellow 94.7", "sub": "FM radio", "color": "#EE8424", "type": "audio", "url": "https://streamer.radio.co/sec36cd5f1/listen", "logo": ""},
+  {"n": "96.3", "name": "Easy Rock 96.3", "sub": "FM radio", "color": "#179E72", "type": "audio", "url": "https://azura.easyrock.com.ph/listen/easy_rock_manila/radio.mp3", "logo": "https://www.easyrock.com.ph/apple-touch-icon.png"},
+  {"n": "101.9", "name": "MOR 101.9", "sub": "FM radio", "color": "#7D55E8", "type": "audio", "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/MORFM_S01.mp3", "logo": "https://media2.fishtank.my/stations/abs-cbn/2/latest/square_md.png"},
+  {"n": "666", "name": "DZRH 666", "sub": "AM radio", "color": "#0F9CB2", "type": "audio", "url": "https://azura.dzrh.com.ph/listen/dzrh_manila/radio.mp3", "logo": "https://yt3.googleusercontent.com/5Qtjl__iLXtZ1z9UWZgpQCv_G80lF6CIh2jLoAcHO6igYYVcWHQvLUntjPL9rRqe3yFL4eeBzA=s176-c-k-c0x00ffffff-no-rj"}
 ];
