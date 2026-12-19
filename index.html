@@ -119,7 +119,7 @@ aside h3{margin:0;padding:14px 18px 8px;font-size:18px;color:var(--ink2);font-we
     <div class="hint">Swipe up or down on the bar under the picture to change channel</div>
   </aside>
 </div>
-<script src="channels.js"></script>
+<script src="channels.js?v=4"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -282,7 +282,7 @@ keepOn();
 if (!NATIVE_HLS) { const s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/hls.js@1.5.20/dist/hls.min.js"; s.onload = play; s.onerror = play; document.head.appendChild(s); }
 else play();
 
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(r => r.update()).catch(() => {});
 }
 </script>
 </body>
